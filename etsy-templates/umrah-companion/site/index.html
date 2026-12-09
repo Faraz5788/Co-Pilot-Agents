@@ -93,6 +93,19 @@ html[dir="rtl"] .ring svg{transform:rotate(-90deg) scaleY(-1)}
 .demobar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--emerald);color:#fff;border-radius:16px;padding:10px 14px;margin-bottom:18px;font-weight:600}
 .demobar .btn.ghost{color:#fff;border-color:rgba(255,255,255,.6)}
 .lockc{display:flex;gap:14px;align-items:flex-start;opacity:.92}.lockc .lk{font-size:26px;line-height:1}
+.ico{display:inline-flex;align-items:center;justify-content:center;line-height:0;vertical-align:-0.15em;flex:none}
+.ico svg{width:1.15em;height:1.15em;display:block}
+.nav .ic{display:inline-flex;align-items:center;justify-content:center;width:22px}
+.nav .ic .ico svg{width:20px;height:20px}
+.tabs-m a .ico svg{width:18px;height:18px}
+.tool .e{display:flex;align-items:center;justify-content:center}
+.tool .e .ico svg{width:30px;height:30px}
+.lockc .lk{display:flex;align-items:center}
+.lockc .lk .ico svg{width:26px;height:26px;color:var(--gold)}
+.note .ico,.notice .ico,.demobar .ico,.chip .ico,.btn .ico,.btn.gold .ico{margin-inline-end:.35em}
+.notice .ico{color:var(--gold)}
+.demobar .ico{color:var(--gold-soft)}
+
 .dua .tl.own{font-style:normal;font-weight:600;font-size:16px;line-height:1.7}
 [lang=hi] .dua .tl.own{font-family:'Noto Sans Devanagari',Inter,sans-serif}[lang=bn] .dua .tl.own{font-family:'Noto Sans Bengali',Inter,sans-serif}
 .dua .tl.lat{font-size:13px;opacity:.75;margin-top:0}
@@ -126,7 +139,7 @@ const DEMO_DUAS = ["travel","niyyah","talbiyah","enter_masjid","see_kaaba","star
 const lockedDua = d => DEMO && !DEMO_DUAS.includes(d.id);
 async function sha256(x){ const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(x)); return [...new Uint8Array(b)].map(v => v.toString(16).padStart(2, "0")).join(""); }
 const getFull = () => `<a class="btn sm gold" href="${ETSY_URL}" target="_blank" rel="noopener" style="text-decoration:none">${esc(t("get_full"))}</a>`;
-const lockCard = (title, sub) => `<div class="card lockc"><div class="lk">🔒</div><div><h3 style="margin:0 0 4px">${esc(title)}</h3>${sub ? `<p style="margin:0 0 8px;color:var(--mute)">${esc(sub)}</p>` : ""}<p style="margin:0 0 10px;font-weight:600;color:var(--gold)">${esc(t("locked"))}</p>${getFull()}</div></div>`;
+const lockCard = (title, sub) => `<div class="card lockc"><div class="lk">${ico("lock")}</div><div><h3 style="margin:0 0 4px">${esc(title)}</h3>${sub ? `<p style="margin:0 0 8px;color:var(--mute)">${esc(sub)}</p>` : ""}<p style="margin:0 0 10px;font-weight:600;color:var(--gold)">${esc(t("locked"))}</p>${getFull()}</div></div>`;
 const unlockBox = () => MODE !== "web" ? "" : DEMO
   ? `<div class="card" id="unlockBox" style="margin-bottom:16px;border:2px solid var(--gold)"><h3>${esc(t("unlock_t"))}</h3><p style="color:var(--mute);margin-top:0">${esc(t("unlock_sub"))}</p><div class="row"><input id="code" class="inp" placeholder="${esc(t("code_ph"))}" autocapitalize="characters" style="text-transform:uppercase;max-width:260px"><button class="btn" data-a="unlockCode">${esc(t("unlock"))}</button></div></div>`
   : `<div class="card" style="margin-bottom:16px"><b>✓ ${esc(t("unlocked_ok"))}</b> <span style="color:var(--mute)">${esc(t("a2hs"))}</span></div>`;
@@ -141,7 +154,27 @@ const t = k => L(UI[k]) || k;
 const dua = id => DUAS.find(d => d.id === id);
 // search: ignore Arabic vowel marks, tatweel and alef/yaa/taa-marbuta spellings, so الحمد finds الْحَمْدُ
 const norm = x => String(x).toLowerCase().replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
-const VIEWS = [["home","🏠","home"],["steps","🕋","steps"],["tawaf","🔄","tawaf"],["sai","⛰️","sai"],["duas","🤲","duas"],["madinah","🕌","madinah"],["ziyarat","📍","ziyarat"],["phrases","🗣️","phrases"],["checklist","✅","checklist"],["settings","⚙️","settings"]];
+
+function _svg(d){ return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`; }
+const ICONS = {
+  home: _svg(`<path d="M3.5 11.2 12 4.2l8.5 7"/><path d="M6 10.8V20h12v-9.2"/><path d="M10 20v-6h4v6"/>`),
+  steps: _svg(`<path d="M5 9.2 12 5.2l7 4V20H5V9.2Z"/><path d="M5 9.2h14"/><path d="M8 9.2 12 7l4 2.2"/><rect x="10.2" y="13.2" width="3.6" height="6.8" rx=".4" fill="currentColor" stroke="none"/>`),
+  tawaf: _svg(`<path d="M19.2 11.2A7.2 7.2 0 0 0 7.4 6.4"/><path d="M7.2 3.8v3.4H10.6"/><path d="M4.8 12.8A7.2 7.2 0 0 0 16.6 17.6"/><path d="M16.8 20.2v-3.4H13.4"/>`),
+  sai: _svg(`<path d="M2.8 19.5h18.4"/><path d="M3.2 19.5 9.2 9.2l3.4 5.2 2.2-3.2 6 8.3"/><path d="M13.2 14.2 16.2 9l4.6 10.5"/>`),
+  duas: _svg(`<path d="M8.2 20.2c-2.1 0-3.4-1.5-3.4-3.4v-5.2a1.6 1.6 0 0 1 3.2 0"/><path d="M8 11.6v5.4c0 1.3.7 2.2 1.8 2.2h.6"/><path d="M15.8 20.2c2.1 0 3.4-1.5 3.4-3.4v-5.2a1.6 1.6 0 0 0-3.2 0"/><path d="M16 11.6v5.4c0 1.3-.7 2.2-1.8 2.2h-.6"/><path d="M8 11.4c0-2.6 1.6-4.6 4-5.6 2.4 1 4 3 4 5.6"/>`),
+  madinah: _svg(`<path d="M4 20V11.5l4-2.2 4 2.2 4-2.2 4 2.2V20"/><path d="M4 20h16"/><path d="M10.2 20v-4.4h3.6V20"/><path d="M12 3.2v3.4"/><circle cx="12" cy="2.7" r=".8" fill="currentColor" stroke="none"/><path d="M8.8 11.2a3.2 3.2 0 0 1 6.4 0"/>`),
+  ziyarat: _svg(`<path d="M12 21s6.8-6 6.8-11a6.8 6.8 0 1 0-13.6 0c0 5 6.8 11 6.8 11Z"/><circle cx="12" cy="10" r="2.2"/>`),
+  phrases: _svg(`<path d="M4.2 5.5h9.2A2.8 2.8 0 0 1 16.2 8.3v4.2a2.8 2.8 0 0 1-2.8 2.8H10l-4.2 2.6v-2.6H4.2A2.2 2.2 0 0 1 2 13V7.7a2.2 2.2 0 0 1 2.2-2.2Z"/><path d="M16 9.5h4.2A1.8 1.8 0 0 1 22 11.3v3.4a1.8 1.8 0 0 1-1.8 1.8h-.8v2l-2.6-2h-.2"/>`),
+  checklist: _svg(`<circle cx="12" cy="12" r="8"/><path d="M8.4 12.2l2.4 2.4 4.8-5.2"/>`),
+  settings: _svg(`<circle cx="12" cy="12" r="3"/><path d="M12 3.2v2.2M12 18.6v2.2M4.7 6.3l1.6 1.6M17.7 16.1l1.6 1.6M3.2 12h2.2M18.6 12h2.2M4.7 17.7l1.6-1.6M17.7 7.9l1.6-1.6"/>`),
+  lock: _svg(`<rect x="6" y="11" width="12" height="10" rx="2"/><path d="M8.2 11V8.2a3.8 3.8 0 0 1 7.6 0V11"/>`),
+  note: _svg(`<path d="M9 18.5h6M10 21h4"/><path d="M8 14.2a5.2 5.2 0 1 1 8 0c-.8 1.1-1.2 1.9-1.4 2.8H9.4C9.2 16.1 8.8 15.3 8 14.2Z"/>`),
+  maps: _svg(`<path d="M9 4.2 3 6.8V20l6-2.6 6 2.6 6-2.6V4.8L15 7.2 9 4.2Z"/><path d="M9 4.2V17.4M15 7.2V20"/>`),
+  emergency: _svg(`<rect x="3.2" y="3.2" width="17.6" height="17.6" rx="3"/><path d="M12 7.2v9.6M7.2 12h9.6"/>`),
+  moon: _svg(`<path d="M14.8 3.4A8.4 8.4 0 1 0 20.6 14 6.6 6.6 0 0 1 14.8 3.4Z"/>`)
+};
+function ico(name){ const d = ICONS[name]; if (!d) throw new Error("unknown icon "+name); return `<span class="ico" aria-hidden="true">${d}</span>`; }
+const VIEWS = [["home","home","home"],["steps","steps","steps"],["tawaf","tawaf","tawaf"],["sai","sai","sai"],["duas","duas","duas"],["madinah","madinah","madinah"],["ziyarat","ziyarat","ziyarat"],["phrases","phrases","phrases"],["checklist","checklist","checklist"],["settings","settings","settings"]];
 function toast(m){ const el = document.createElement("div"); el.className = "toast"; el.textContent = m; document.body.appendChild(el); setTimeout(() => el.remove(), 2400); }
 function buzz(){ try { navigator.vibrate && navigator.vibrate(35); } catch(e) {} }
 function ask(msg){ return new Promise(res => { const bg = document.createElement("div"); bg.className = "modal-bg";
@@ -161,10 +194,10 @@ function duaCard(d, compact){
    ${S.translit ? prn(d) : ""}
    <div class="mn">${esc(L(d.m))}</div>
    ${lang() !== "en" && S.english ? `<div class="en">${esc(d.m.en)}</div>` : ""}
-   ${d.note ? `<div class="note">💡 ${esc(d.note.en)}</div>` : ""}
+   ${d.note ? `<div class="note">${ico("note")} ${esc(d.note.en)}</div>` : ""}
    <div class="src">${esc(t("source"))}: ${esc(d.src)}</div></div>`;
 }
-function duaChips(ids){ return ids.length ? `<div class="chips" style="margin-top:12px">${ids.map(id => `<button class="chip" data-a="openDua" data-id="${id}">🤲 ${esc(L(dua(id).title))}</button>`).join("")}</div>` : ""; }
+function duaChips(ids){ return ids.length ? `<div class="chips" style="margin-top:12px">${ids.map(id => `<button class="chip" data-a="openDua" data-id="${id}">${ico("duas")} ${esc(L(dua(id).title))}</button>`).join("")}</div>` : ""; }
 function ringSvg(v, max, size, col){ const r = size / 2 - 9, C = 2 * Math.PI * r, p = max ? Math.min(1, v / max) : 0;
   return `<svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--soft)" stroke-width="12"/>${p > 0 ? `<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*p} ${C}"/>` : ""}</svg>`; }
 function dialSvg(n){ // 7 segments around a circle, filled up to n
@@ -189,7 +222,7 @@ function vHome(){
    <div class="card"><div class="k">${esc(t("progress"))}</div><div class="row" style="margin-top:10px"><div class="ring">${ringSvg(nDone, STEPS.length, 110, "var(--emerald)")}<b>${nDone}/${STEPS.length}</b></div>
     <div>${next ? `<div style="font-weight:700">${esc(t("step_word"))} ${STEPS.indexOf(next) + 1}: ${esc(L(next.title))}</div><button class="btn sm" style="margin-top:10px" data-v="steps">${esc(t("steps"))} →</button>` : `<div style="font-weight:700">✓ ${esc(t("done"))}</div>`}</div></div></div>
    <div class="card"><div class="k">${esc(t("quick"))}</div><div class="grid g2" style="gap:10px;margin-top:10px">
-    ${[["tawaf","🔄"],["sai","⛰️"],["duas","🤲"],["ziyarat","📍"]].map(([v, e]) => `<button class="card tool" style="padding:12px;box-shadow:none" data-v="${v}"><span class="e">${e}</span><b>${esc(t(v))}</b></button>`).join("")}</div></div></div>
+    ${[["tawaf","tawaf"],["sai","sai"],["duas","duas"],["ziyarat","ziyarat"]].map(([v, e]) => `<button class="card tool" style="padding:12px;box-shadow:none" data-v="${v}"><span class="e">${ico(e)}</span><b>${esc(t(v))}</b></button>`).join("")}</div></div></div>
   <div style="margin-top:16px"><div class="k" style="margin-bottom:8px">${esc(t("featured"))}</div>${duaCard(feat)}</div>`;
 }
 function vSteps(){
@@ -197,7 +230,7 @@ function vSteps(){
    <div class="card step ${S.done[s.id] ? "done" : ""}"><div class="num">${S.done[s.id] ? "✓" : i + 1}</div><div><h3>${esc(L(s.title))}</h3>
     <ul>${L(s.pts).map(p => `<li>${esc(p)}</li>`).join("")}</ul>${duaChips(s.duas)}
     <div class="row" style="margin-top:14px"><button class="btn ${S.done[s.id] ? "ghost" : ""} sm" data-a="toggleStep" data-id="${s.id}">${S.done[s.id] ? "✓ " + esc(t("done")) : esc(t("mark_done"))}</button>
-    ${s.tool ? `<button class="btn gold sm" data-v="${s.tool}">${s.tool === "tawaf" ? "🔄" : "⛰️"} ${esc(t(s.tool))}</button>` : ""}</div></div></div>`).join("")}</div>`;
+    ${s.tool ? `<button class="btn gold sm" data-v="${s.tool}">${ico(s.tool === "tawaf" ? "tawaf" : "sai")} ${esc(t(s.tool))}</button>` : ""}</div></div></div>`).join("")}</div>`;
 }
 function counterView(kind){
   const n = S[kind], max = 7, fin = n >= max;
@@ -219,23 +252,23 @@ function vDuas(){
   <div class="grid g2">${list.map(d => duaCard(d)).join("") || `<div class="card" style="color:var(--mute)">—</div>`}</div>`;
 }
 function vMadinah(){
-  return `<div class="top"><div><h1>${esc(t("madinah"))}</h1><p>${esc(t("scholar"))}</p></div><button class="btn gold" data-a="zcity" data-c="madinah">📍 ${esc(t("ziyarat"))}</button></div>
+  return `<div class="top"><div><h1>${esc(t("madinah"))}</h1><p>${esc(t("scholar"))}</p></div><button class="btn gold" data-a="zcity" data-c="madinah">${ico("ziyarat")} ${esc(t("ziyarat"))}</button></div>
   <div class="grid g2">${MADINAH.map((s, si) => DEMO && si > 0 ? lockCard(L(s.title), "") : `<div class="card"><h3>${esc(L(s.title))}</h3><ul class="plist">${L(s.pts).map(p => `<li>${esc(p)}</li>`).join("")}</ul>${duaChips(s.duas)}</div>`).join("")}</div>`;
 }
 function vZiyarat(){
   const list = ZIYARAT.filter(z => z.city === zcity);
   return `<div class="top"><div><h1>${esc(t("ziyarat"))}</h1></div>
-   <div class="chips"><button class="chip ${zcity === "makkah" ? "on" : ""}" data-a="zcity" data-c="makkah">🕋 ${esc(t("makkah"))}</button><button class="chip ${zcity === "madinah" ? "on" : ""}" data-a="zcity" data-c="madinah">🕌 ${esc(t("madinah_c"))}</button></div></div>
+   <div class="chips"><button class="chip ${zcity === "makkah" ? "on" : ""}" data-a="zcity" data-c="makkah">${ico("steps")} ${esc(t("makkah"))}</button><button class="chip ${zcity === "madinah" ? "on" : ""}" data-a="zcity" data-c="madinah">${ico("madinah")} ${esc(t("madinah_c"))}</button></div></div>
   <div class="grid g2">${list.map((z, zi) => DEMO && zi > 1 ? lockCard(L(z.nm), L(z.sum)) : `<div class="card zcard"><div class="arn" lang="ar">${esc(z.ar)}</div><h3 style="margin-top:4px">${esc(L(z.nm))}</h3><p style="margin:6px 0 0">${esc(L(z.sum))}</p>
    <h4>${esc(t("facts"))}</h4><ul class="plist">${L(z.facts).map(f => `<li>${esc(f)}</li>`).join("")}</ul>
    <h4>${esc(t("tips"))}</h4><ul class="plist">${L(z.tips).map(f => `<li>${esc(f)}</li>`).join("")}</ul>
-   <a class="btn sm ghost" style="margin-top:12px" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(z.q)}" target="_blank" rel="noopener">🗺️ ${esc(t("open_maps"))}</a></div>`).join("")}</div>`;
+   <a class="btn sm ghost" style="margin-top:12px" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(z.q)}" target="_blank" rel="noopener">${ico("maps")} ${esc(t("open_maps"))}</a></div>`).join("")}</div>`;
 }
 function vPhrases(){
   const list = PHRASES.filter(p => pcat === "all" || p.cat === pcat);
   return `<div class="top"><div><h1>${esc(t("phrases"))}</h1><p>${esc(t("phrases_sub"))}</p></div></div>
   <div class="chips" style="margin-bottom:16px"><button class="chip ${pcat === "all" ? "on" : ""}" data-a="pcat" data-c="all">${esc(t("all"))}</button>${Object.keys(PCATS).map(c => `<button class="chip ${pcat === c ? "on" : ""}" data-a="pcat" data-c="${c}">${esc(L(PCATS[c]))}</button>`).join("")}<button class="chip ${pcat === "num" ? "on" : ""}" data-a="pcat" data-c="num">${esc(t("numbers"))}</button></div>
-  ${pcat === "help" || pcat === "all" ? `<div class="notice" style="margin-bottom:16px">🚑 ${esc(t("emergency"))}</div>` : ""}
+  ${pcat === "help" || pcat === "all" ? `<div class="notice" style="margin-bottom:16px">${ico("emergency")} ${esc(t("emergency"))}</div>` : ""}
   ${pcat === "all" || pcat === "num" ? `<div class="card" style="margin-bottom:16px"><h3>${esc(t("numbers"))}</h3><p style="color:var(--mute);margin:4px 0 12px">${esc(t("numbers_note"))}</p>
    <div class="nums">${NUMBERS.map(([d, w, tr], i) => `<div class="ntile"><b lang="ar">${d}</b><span class="nw" lang="ar">${esc(w)}</span><small>${i} · ${esc(tr)}</small></div>`).join("")}</div></div>` : ""}
   ${pcat === "num" ? "" : `<div class="grid g2">${list.map(p => DEMO && p.cat !== "greet" ? lockCard(p.ar + "  ·  " + L(p.m), "") : `<div class="card dua phrase"><span class="pill">${esc(L(PCATS[p.cat]))}</span>
@@ -271,9 +304,9 @@ function render(){
   document.documentElement.lang = lang(); document.documentElement.dir = ld ? ld[2] : "ltr";
   if (S.theme === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.dataset.theme = S.theme;
   document.documentElement.style.setProperty("--ar-size", S.ar + "px");
-  const nav = VIEWS.map(([k, ic, lab]) => `<a class="${view === k ? "on" : ""}" data-v="${k}" tabindex="0"><span class="ic">${ic}</span>${esc(t(lab))}</a>`).join("");
+  const nav = VIEWS.map(([k, ic, lab]) => `<a class="${view === k ? "on" : ""}" data-v="${k}" tabindex="0"><span class="ic">${ico(ic)}</span>${esc(t(lab))}</a>`).join("");
   document.getElementById("root").innerHTML = `<div class="app"><nav class="side"><div class="brand">${ICON}<div><b>Umrah Companion</b><small>THE GEEK NEXT DOOR CO.</small></div></div><div class="nav">${nav}</div></nav>
-   <main>${DEMO ? `<div class="demobar"><span>🌙 ${esc(t("demo_bar"))}</span><span class="row" style="gap:8px">${MODE === "web" ? `<button class="btn sm ghost" data-v="settings">${esc(t("have_code"))}</button>` : ""}${getFull()}</span></div>` : ""}${V[view]()}<div class="foot">${esc(t("made_by"))}</div></main></div><div class="tabs-m">${VIEWS.map(([k, ic, lab]) => `<a class="${view === k ? "on" : ""}" data-v="${k}"><span>${ic}</span>${esc(t(lab))}</a>`).join("")}</div>`;
+   <main>${DEMO ? `<div class="demobar"><span>${ico("moon")} ${esc(t("demo_bar"))}</span><span class="row" style="gap:8px">${MODE === "web" ? `<button class="btn sm ghost" data-v="settings">${esc(t("have_code"))}</button>` : ""}${getFull()}</span></div>` : ""}${V[view]()}<div class="foot">${esc(t("made_by"))}</div></main></div><div class="tabs-m">${VIEWS.map(([k, ic, lab]) => `<a class="${view === k ? "on" : ""}" data-v="${k}"><span>${ico(ic)}</span>${esc(t(lab))}</a>`).join("")}</div>`;
   if (!S.lang) langPicker();
 }
 function langPicker(){
